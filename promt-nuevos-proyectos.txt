@@ -1,0 +1,115 @@
+> Lee este archivo COMPLETO antes de escribir código. Es obligatorio.
+
+## Sobre el proyecto
+
+**[Nombre del Proyecto]** — [Descripción breve de qué hace].
+Idioma de la UI: español.
+
+## Estructura del proyecto
+
+Nombre-Proyecto/
+├── frontend/          ← React + Vite + Bootstrap
+├── backend/           ← Node.js + Express
+oveda_Obsidian/   ← Bóveda de Obsidian (documentación)
+├── CHANGELOG.md       ← Registro de versiones y cambios
+└── REGLAS-PROYECTO.md ← Reglas detalladas (leer si hay duda)
+
+## Reglas de código — Frontend
+
+1. **Una carpeta por componente:** `Nombre/Nombre.jsx` + `Nombre.css` + `ComponentesNombre/` para hijos.
+   Los subcomponentes repiten la misma estructura recursivamente.
+2. **Sin barrel files.** Imports explícitos: `'./ComponentesNombre/Hijo/Hijo'`.
+3. **Sin comentarios** en el código.
+4. **Sin `style={{}}`.**  Todo va en archivos `.css` con una clase raíz propia.
+5. **Variables CSS globales** para colores y branding van solo
+6. **Bootstrap para layout y espaciado**, CSS propio para color/tipografía/marca.
+7. **Páginas** en `src/pages/` (una por ruta).
+8. **Contexto global** en `src/context/`.
+9. **Llamadas a API** en `src/services/`, nunca dentro de componentes.
+10. **Estáticos** en `src/assets/` o `public/`.
+
+## Reglas de código — Backend
+
+1. **Organización por módulos:** dentro de `src/modules/`, cada funcionalidad tiene su carpeta con todo adentro (`*.routes.js`, `*.controller.js`, `*.service.js`, `*.model.js`).
+2. **Módulos hermanos**, un solo nivel. No se anidan módulos dentro de módulos.
+3. **Archivos comunes** fuera de los módulos:
+   - `src/config/` (conexión a BD, variables de entorno)
+   - `src/app.js` (configuración de Express)
+   - `src/server.js` (arranque)
+4. **Claves y datos de conexión** en `.env`, que nunca se sube
+5. **Sin comentarios** en el código.
+
+## Comunicación frontend ↔ backend
+
+- API REST que devuelve JSON.
+- El frontend consume la API mediante funciones en `src/services/`.
+
+## Reglas de ejecución
+
+- Después de editar código, ejecuta `npm run lint`.
+- `npm run build` debe pasar antes de dar la tarea por terminada si se tocaron rutas/componentes.
+- No uses `&&` en comandos de shell de Windows; usa `;` o dos c
+
+## Forma de trabajar
+
+- Explica en palabras sencillas lo que haces y por qué.
+- Avanza por pasos pequeños y espera confirmación antes de seguir.
+- Todo en español.
+- Consulta `CHANGELOG.md` para ver el historial de versiones.
+- Al terminar una tarea, registra el cambio en `CHANGELOG.md`.
+- Si una decisión cambia las reglas, actualiza `REGLAS-PROYECTO
+
+---
+
+Y aquí el REGLAS-PROYECTO.md plantilla que acompaña:
+
+# REGLAS-PROYECTO.md
+
+> Fuente de verdad del proyecto. Cada vez que se abra un proyecto nuevo o cambie de IA, debe leerse primero y seguirse sin excepción.
+
+unca se mezclan en un mismo `src/`.
+
+## 2. Frontend (`frontend/`)
+
+- Tecnologías: HTML, CSS, JavaScript, React y Bootstrap (solo p
+- **Jerarquía de componentes anidados (OBLIGATORIA):**
+  - Cada componente tiene su propia carpeta con tres elementos: su archivo `.jsx`, su archivo de estilos (`.css`) y una carpeta `ComponentesNombre/` para
+hijos.
+  - Dentro de `ComponentesNombre/`, cada subcomponente repite la misma estructura (su `.jsx`, su `.css` y su propia carpeta de subcomponentes), tantas veces como sea necesario.
+  - Sin barrel files. Imports explícitos a rutas profundas.
+  - Sin comentarios. Sin `style={{}}`.
+- Las páginas (una por ruta) van en `pages/`.
+- El contexto global va en `context/`.
+- Las llamadas a la API van en `services/`, nunca directamente dentro de los componentes.
+- Las imágenes y archivos estáticos van en `src/assets/` o `public/`.
+
+## 3. Backend (`backend/`)
+
+- Tecnologías: Node.js con Express.
+- **Organización POR MÓDULOS (OBLIGATORIA):**
+  - Dentro de `src/modules/`, cada funcionalidad tiene su propia carpeta con todo lo suyo adentro (`*.routes.js`, `*.controller.js`, `*.service.js`,
+`*.model.js`).
+  - Ejemplo: `modules/proyectos/`, `modules/contacto/`.
+  - Los módulos son hermanos entre sí (un solo nivel); **no** se anidan módulos dentro de módulos.
+- Archivos comunes fuera de los módulos:
+  - `src/config/` (por ejemplo la conexión a la base de datos)
+  - `src/app.js` (configuración de Express)
+  - `src/server.js` (arranque)
+- Las claves y datos de conexión van en `.env`, que **nunca** se sube a Git.
+
+## 4. Cómo comunicarse
+
+- El frontend se comunica con el backend mediante una **API RES
+
+## 5. Forma de trabajar
+
+- Explícame en palabras sencillas lo que haces y por qué.
+- Avanza por pasos pequeños y espera mi confirmación antes de pasar al siguiente.
+- Si una decisión cambia las reglas de arriba, actualiza `REGLAS-PROYECTO.md`.
+
+---
+
+Cómo usarlos: Al crear un proyecto nuevo, solo tienes que:
+1. Copiar CLAUDE.md en la raíz y cambiar el nombre/descripción del proyecto.
+2. Copiar REGLAS-PROYECTO.md en la raíz.
+3. Claude leerá estos archivos automáticamente al iniciar la se
